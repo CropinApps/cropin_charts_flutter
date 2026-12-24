@@ -810,8 +810,8 @@ class _ReversedSeriesIterable<S extends ImmutableSeries<Object?>>
 /// This is needed because for grouped stacked bars, the category stays in the
 /// order it was passed in for the grouping, but the series is flipped so that
 /// the first series of that category is on the top of the stack.
-class _ReversedSeriesIterator<S extends ImmutableSeries<Object?>>
-    extends Iterator<S> {
+class _ReversedSeriesIterator<S extends ImmutableSeries>
+    implements Iterator<S> {
   final List<S> _list;
   final _visitIndex = <int>[];
   int? _current;
@@ -834,7 +834,6 @@ class _ReversedSeriesIterator<S extends ImmutableSeries<Object?>>
   @override
   bool moveNext() {
     _current = (_current == null) ? 0 : _current! + 1;
-
     return _current! < _list.length;
   }
 
